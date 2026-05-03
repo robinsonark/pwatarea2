@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 7</title>
+    <style>
+        body { font-family: sans-serif; margin: 0; padding: 0; background: #fafafa; }
+        h2, p { text-align: center; margin-top: 30px; }
+        
+        /* Estilos de la barra principal */
+        nav { background-color: #34495e; display: flex; justify-content: center; }
+        ul.menu-principal { list-style: none; padding: 0; margin: 0; display: flex; }
+        ul.menu-principal > li { position: relative; }
+        ul.menu-principal > li > a { display: block; padding: 15px 25px; color: white; text-decoration: none; cursor: pointer; font-weight: bold; }
+        ul.menu-principal > li > a:hover { background-color: #2c3e50; }
+        
+        /* Estilos del submenú oculto */
+        ul.submenu { list-style: none; padding: 0; position: absolute; top: 100%; left: 0; background-color: #2c3e50; min-width: 180px; display: none; /* Oculto por defecto */ }
+        ul.submenu li a { display: block; padding: 12px 20px; color: #ecf0f1; text-decoration: none; border-bottom: 1px solid #34495e; }
+        ul.submenu li a:hover { background-color: #1a252f; }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul class="menu-principal">
+            <li><a href="index.html">Inicio</a></li>
+            <li>
+                <a onclick="desplegarMenu('sub-servicios')">Servicios &#9662;</a>
+                <ul class="submenu" id="sub-servicios">
+                    <li><a href="#">Desarrollo Web</a></li>
+                    <li><a href="#">Bases de Datos MySQL</a></li>
+                    <li><a href="#">Soporte Técnico</a></li>
+                </ul>
+            </li>
+            <li>
+                <a onclick="desplegarMenu('sub-cuenta')">Mi Cuenta &#9662;</a>
+                <ul class="submenu" id="sub-cuenta">
+                    <li><a href="#">Perfil</a></li>
+                    <li><a href="#">Configuraciones</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+    
+    <h2>Ejercicio 7: Menú Desplegable</h2>
+    <p>Haz clic en "Servicios" o "Mi Cuenta" para ver los submenús usando JavaScript.</p>
+    <div style="text-align: center; margin-top: 50px;"><a href="index.html">Volver al menú</a></div>
+
+    <script>
+        function desplegarMenu(idSubmenu) {
+            let submenu = document.getElementById(idSubmenu);
+            // Verifica si está oculto y lo muestra, o viceversa
+            if (submenu.style.display === 'block') {
+                submenu.style.display = 'none';
+            } else {
+                submenu.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>

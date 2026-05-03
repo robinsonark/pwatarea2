@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 9</title>
+    <style>
+        body { text-align: center; font-family: sans-serif; padding: 50px; background: #fdfaf6; }
+        .caja-timer { display: inline-block; background: #fff; padding: 30px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        #displayTiempo { font-size: 60px; font-weight: bold; margin: 20px 0; color: #d35400; font-family: monospace; }
+        input { padding: 10px; font-size: 16px; width: 150px; border: 1px solid #ccc; border-radius: 4px; }
+        button { padding: 10px 20px; font-size: 16px; background: #27ae60; color: white; border: none; border-radius: 4px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h2>Ejercicio 9: Temporizador de Cuenta Regresiva</h2>
+    <div class="caja-timer">
+        <p>Ingresa los segundos a contar:</p>
+        <input type="number" id="inputSegundos" value="10" min="1">
+        <button onclick="iniciarTemporizador()">Iniciar</button>
+        <div id="displayTiempo">00:10</div>
+    </div>
+    <br><br><a href="index.html">Volver al menú</a>
+
+    <script>
+        let temporizador;
+
+        function formatearTiempo(segsTotales) {
+            if(segsTotales < 0) segsTotales = 0;
+            let minutos = Math.floor(segsTotales / 60).toString().padStart(2, '0');
+            let segundos = (segsTotales % 60).toString().padStart(2, '0');
+            document.getElementById('displayTiempo').innerText = `${minutos}:${segundos}`;
+        }
+
+        function iniciarTemporizador() {
+            clearInterval(temporizador); // Detener si ya hay uno corriendo
+            let tiempoRestante = parseInt(document.getElementById('inputSegundos').value);
+            formatearTiempo(tiempoRestante);
+
+            temporizador = setInterval(() => {
+                tiempoRestante--;
+                formatearTiempo(tiempoRestante);
+
+                if(tiempoRestante <= 0) {
+                    clearInterval(temporizador);
+                    setTimeout(() => alert("¡El tiempo se ha terminado!"), 100);
+                }
+            }, 1000); // 1000 milisegundos = 1 segundo
+        }
+    </script>
+</body>
+</html>

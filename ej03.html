@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 3</title>
+    <style>
+        body { text-align: center; font-family: sans-serif; padding: 50px; }
+        .contenedor-imagen { display: inline-block; border: 5px solid #ccc; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+        img { width: 400px; height: 250px; display: block; transition: transform 0.4s ease, opacity 0.4s ease; cursor: pointer; object-fit: cover; }
+        img:hover { transform: scale(1.1); opacity: 0.9; }
+    </style>
+</head>
+<body>
+    <h2>Ejercicio 3: Cambio de Imagen al Pasar el Ratón</h2>
+    <p>Coloca el cursor sobre la imagen para ver la magia.</p>
+    <div class="contenedor-imagen">
+        <!-- Usamos onmouseover y onmouseout para cambiar la propiedad src -->
+        <img id="miImagen" src="https://picsum.photos/id/1018/400/250" alt="Paisaje 1" 
+             onmouseover="this.src='https://picsum.photos/id/1015/400/250'" 
+             onmouseout="this.src='https://picsum.photos/id/1018/400/250'">
+    </div>
+    <br><br><a href="index.html">Volver al menú</a>
+</body>
+</html>

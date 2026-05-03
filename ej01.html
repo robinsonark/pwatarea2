@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1</title>
+    <style>
+        body { text-align: center; padding: 50px; font-family: sans-serif; transition: background-color 0.5s ease; }
+        button { padding: 12px 24px; font-size: 16px; cursor: pointer; border: none; border-radius: 5px; background: #333; color: white; box-shadow: 0 4px 6px rgba(0,0,0,0.2);}
+        button:hover { background: #555; }
+        a.volver { display: block; margin-top: 30px; color: #333; }
+    </style>
+</head>
+<body id="fondo">
+    <h2>Ejercicio 1: Cambio de Estilo</h2>
+    <p>Haz clic en el botón para cambiar el color de fondo.</p>
+    <button onclick="cambiarColor()">Cambiar Color Mágico</button>
+    <a href="index.html" class="volver">Volver al menú</a>
+
+    <script>
+        function cambiarColor() {
+            const colores = ['#ffadad', '#ffd6a5', '#fdffb6', '#caffbf', '#9bf6ff', '#a0c4ff', '#bdb2ff'];
+            const colorAleatorio = colores[Math.floor(Math.random() * colores.length)];
+            document.getElementById('fondo').style.backgroundColor = colorAleatorio;
+        }
+    </script>
+</body>
+</html>

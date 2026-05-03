@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2</title>
+    <style>
+        body { text-align: center; font-family: sans-serif; padding: 20px; background: #f0f0f0; }
+        .calculadora { display: inline-block; padding: 20px; background: #2c3e50; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+        input { width: 100%; margin-bottom: 10px; padding: 10px; font-size: 24px; text-align: right; box-sizing: border-box; border-radius: 5px; border: none; }
+        .botones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+        button { padding: 15px; font-size: 18px; cursor: pointer; border-radius: 5px; border: none; background: #ecf0f1; font-weight: bold; }
+        button.operador { background: #e74c3c; color: white; }
+        button:hover { background: #bdc3c7; }
+    </style>
+</head>
+<body>
+    <h2>Ejercicio 2: Calculadora</h2>
+    <div class="calculadora">
+        <input type="text" id="pantalla" readonly>
+        <div class="botones">
+            <button onclick="agregar('7')">7</button>
+            <button onclick="agregar('8')">8</button>
+            <button onclick="agregar('9')">9</button>
+            <button class="operador" onclick="agregar('/')">/</button>
+            <button onclick="agregar('4')">4</button>
+            <button onclick="agregar('5')">5</button>
+            <button onclick="agregar('6')">6</button>
+            <button class="operador" onclick="agregar('*')">*</button>
+            <button onclick="agregar('1')">1</button>
+            <button onclick="agregar('2')">2</button>
+            <button onclick="agregar('3')">3</button>
+            <button class="operador" onclick="agregar('-')">-</button>
+            <button class="operador" onclick="limpiar()">C</button>
+            <button onclick="agregar('0')">0</button>
+            <button class="operador" onclick="calcular()">=</button>
+            <button class="operador" onclick="agregar('+')">+</button>
+        </div>
+    </div>
+    <br><a href="index.html" style="display:inline-block; margin-top:20px;">Volver al menú</a>
+
+    <script>
+        let pantalla = document.getElementById('pantalla');
+        function agregar(valor) { pantalla.value += valor; }
+        function limpiar() { pantalla.value = ''; }
+        function calcular() { 
+            try { pantalla.value = eval(pantalla.value); } 
+            catch(error) { pantalla.value = 'Error'; } 
+        }
+    </script>
+</body>
+</html>

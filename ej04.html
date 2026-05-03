@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 4</title>
+    <style>
+        body { text-align: center; font-family: sans-serif; padding: 50px; background: #ececec; }
+        .esfera-reloj { position: relative; width: 250px; height: 250px; border: 8px solid #2c3e50; border-radius: 50%; margin: 0 auto; background: white; box-shadow: 0 0 15px rgba(0,0,0,0.2); }
+        .centro { position: absolute; top: 50%; left: 50%; width: 12px; height: 12px; background: #e74c3c; border-radius: 50%; transform: translate(-50%, -50%); z-index: 10; }
+        .manecilla { position: absolute; bottom: 50%; left: 50%; transform-origin: bottom; border-radius: 5px; }
+        #hora { width: 6px; height: 60px; margin-left: -3px; background: #333; z-index: 3; }
+        #minuto { width: 4px; height: 90px; margin-left: -2px; background: #666; z-index: 2; }
+        #segundo { width: 2px; height: 100px; margin-left: -1px; background: #e74c3c; z-index: 1; }
+    </style>
+</head>
+<body>
+    <h2>Ejercicio 4: Reloj Analógico</h2>
+    <div class="esfera-reloj">
+        <div class="centro"></div>
+        <div class="manecilla" id="hora"></div>
+        <div class="manecilla" id="minuto"></div>
+        <div class="manecilla" id="segundo"></div>
+    </div>
+    <br><br><a href="index.html">Volver al menú</a>
+
+    <script>
+        function actualizarReloj() {
+            const fecha = new Date();
+            const horas = fecha.getHours() % 12;
+            const minutos = fecha.getMinutes();
+            const segundos = fecha.getSeconds();
+
+            // Cálculos matemáticos para rotar los grados correctos
+            document.getElementById('hora').style.transform = `rotate(${(horas * 30) + (minutos * 0.5)}deg)`;
+            document.getElementById('minuto').style.transform = `rotate(${minutos * 6}deg)`;
+            document.getElementById('segundo').style.transform = `rotate(${segundos * 6}deg)`;
+        }
+        setInterval(actualizarReloj, 1000); // Ejecutar cada segundo
+        actualizarReloj(); // Iniciar inmediatamente
+    </script>
+</body>
+</html>

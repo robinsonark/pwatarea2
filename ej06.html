@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 6</title>
+    <style>
+        body { text-align: center; font-family: sans-serif; padding: 20px; background: #f4f4f9; }
+        .contenedor-tareas { max-width: 400px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .input-grupo { display: flex; gap: 10px; margin-bottom: 20px; }
+        input { flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 4px; }
+        button.btn-agregar { padding: 10px 15px; background: #2ecc71; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        ul { list-style: none; padding: 0; margin: 0; text-align: left; }
+        li { background: #fff; border-bottom: 1px solid #eee; padding: 12px 10px; display: flex; justify-content: space-between; align-items: center; }
+        button.btn-eliminar { background: #e74c3c; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h2>Ejercicio 6: Lista de Tareas</h2>
+    <div class="contenedor-tareas">
+        <div class="input-grupo">
+            <input type="text" id="nuevaTarea" placeholder="Escribe una nueva tarea...">
+            <button class="btn-agregar" onclick="agregarTarea()">Agregar</button>
+        </div>
+        <ul id="listaTareas">
+            <!-- Las tareas aparecerán aquí -->
+        </ul>
+    </div>
+    <br><a href="index.html">Volver al menú</a>
+
+    <script>
+        function agregarTarea() {
+            let inputTarea = document.getElementById('nuevaTarea');
+            let texto = inputTarea.value.trim();
+            
+            if(texto === '') return; // No agregar si está vacío
+
+            let lista = document.getElementById('listaTareas');
+            let itemLi = document.createElement('li');
+            
+            // Construimos el HTML de la tarea con su botón de eliminar usando "this.parentElement.remove()"
+            itemLi.innerHTML = `${texto} <button class="btn-eliminar" onclick="this.parentElement.remove()">Eliminar</button>`;
+            
+            lista.appendChild(itemLi);
+            inputTarea.value = ''; // Limpiar el input
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 8</title>
+    <style>
+        body { text-align: center; font-family: sans-serif; padding: 20px; }
+        .carrusel-contenedor { position: relative; width: 600px; height: 350px; margin: 0 auto; overflow: hidden; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+        .slides { display: flex; transition: transform 0.6s ease-in-out; height: 100%; }
+        .slides img { width: 600px; height: 350px; object-fit: cover; flex-shrink: 0; }
+        
+        .botones { position: absolute; top: 50%; width: 100%; display: flex; justify-content: space-between; transform: translateY(-50%); }
+        button { background: rgba(0,0,0,0.6); color: white; border: none; cursor: pointer; padding: 15px; font-size: 20px; border-radius: 50%; margin: 0 10px; }
+        button:hover { background: rgba(0,0,0,0.9); }
+    </style>
+</head>
+<body>
+    <h2>Ejercicio 8: Carrusel de Imágenes</h2>
+    <p>Avanza automáticamente, o usa las flechas para controlarlo manualmente.</p>
+    
+    <div class="carrusel-contenedor">
+        <div class="slides" id="pistaCarrusel">
+            <img src="https://picsum.photos/id/10/600/350" alt="Paisaje 1">
+            <img src="https://picsum.photos/id/28/600/350" alt="Paisaje 2">
+            <img src="https://picsum.photos/id/49/600/350" alt="Paisaje 3">
+            <img src="https://picsum.photos/id/58/600/350" alt="Paisaje 4">
+        </div>
+        <div class="botones">
+            <button onclick="moverManual(-1)">&#10094;</button>
+            <button onclick="moverManual(1)">&#10095;</button>
+        </div>
+    </div>
+    <br><a href="index.html">Volver al menú</a>
+
+    <script>
+        let indiceActual = 0; 
+        const totalImagenes = 4; // Cantidad de imágenes
+        let intervaloAuto;
+
+        function moverSlide(direccion) {
+            indiceActual += direccion;
+            if(indiceActual >= totalImagenes) indiceActual = 0;
+            if(indiceActual < 0) indiceActual = totalImagenes - 1;
+            
+            document.getElementById('pistaCarrusel').style.transform = `translateX(${-indiceActual * 600}px)`;
+        }
+
+        // Función para el botón manual que además resetea el temporizador automático
+        function moverManual(direccion) {
+            moverSlide(direccion);
+            iniciarCarruselAutomatico(); // Reinicia la cuenta para que no se mueva doble
+        }
+
+        function iniciarCarruselAutomatico() {
+            clearInterval(intervaloAuto); // Limpiamos el anterior si existe
+            intervaloAuto = setInterval(() => { moverSlide(1); }, 3000); // Avanza cada 3 segundos
+        }
+
+        iniciarCarruselAutomatico(); // Arranca al cargar la página
+    </script>
+</body>
+</html>

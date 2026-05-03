@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 10</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; text-align: center; background: #eef2f3; }
+        .juego-contenedor { max-width: 500px; margin: 0 auto; text-align: left; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .pregunta { margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px solid #eee; }
+        .pregunta p { font-weight: bold; font-size: 18px; margin-bottom: 10px; }
+        label { display: block; margin-bottom: 8px; cursor: pointer; }
+        button { width: 100%; padding: 15px; font-size: 16px; background: #8e44ad; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        button:hover { background: #732d91; }
+        #resultadoFinal { text-align: center; font-size: 20px; font-weight: bold; color: #2c3e50; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h2>Ejercicio 10: Juego de Preguntas y Respuestas</h2>
+    <div class="juego-contenedor">
+        <div class="pregunta">
+            <p>1. ¿Para qué se utiliza HTML?</p>
+            <label><input type="radio" name="p1" value="0"> Para dar estilos a la página.</label>
+            <label><input type="radio" name="p1" value="1"> Para estructurar el contenido de la web.</label>
+            <label><input type="radio" name="p1" value="0"> Para crear bases de datos relacionales.</label>
+        </div>
+
+        <div class="pregunta">
+            <p>2. ¿Qué tecnología aplica la interactividad en la web?</p>
+            <label><input type="radio" name="p2" value="0"> CSS</label>
+            <label><input type="radio" name="p2" value="0"> MySQL</label>
+            <label><input type="radio" name="p2" value="1"> JavaScript</label>
+        </div>
+
+        <div class="pregunta">
+            <p>3. ¿Qué etiqueta HTML se usa para los archivos de JavaScript?</p>
+            <label><input type="radio" name="p3" value="1"> &lt;script&gt;</label>
+            <label><input type="radio" name="p3" value="0"> &lt;js&gt;</label>
+            <label><input type="radio" name="p3" value="0"> &lt;style&gt;</label>
+        </div>
+
+        <button onclick="evaluarRespuestas()">Enviar Respuestas</button>
+        <p id="resultadoFinal"></p>
+    </div>
+    <br><a href="index.html">Volver al menú</a>
+
+    <script>
+        function evaluarRespuestas() {
+            let puntuacion = 0;
+            
+            // Buscar cuál opción seleccionó el usuario para cada pregunta
+            let r1 = document.querySelector('input[name="p1"]:checked');
+            let r2 = document.querySelector('input[name="p2"]:checked');
+            let r3 = document.querySelector('input[name="p3"]:checked');
+
+            // Validar que haya respondido todas
+            if(!r1 || !r2 || !r3) {
+                alert("Por favor, responde todas las preguntas antes de enviar.");
+                return;
+            }
+
+            // Sumar los valores (las correctas valen 1, las incorrectas 0)
+            puntuacion += parseInt(r1.value);
+            puntuacion += parseInt(r2.value);
+            puntuacion += parseInt(r3.value);
+
+            let texto = `¡Completado! Tu puntuación final es: ${puntuacion} de 3.`;
+            document.getElementById('resultadoFinal').innerText = texto;
+        }
+    </script>
+</body>
+</html>
